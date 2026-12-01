@@ -1,0 +1,50 @@
+{
+  "name": "Pablo Viedma",
+  "subtitle": "Desarrollador DAM & Editor de Vídeo",
+  "description": "Código limpio para aplicaciones móviles, web y backend. Montaje rítmico, color y motion graphics para contenido digital.",
+  "availability": "Disponible · DAM & Vídeo",
+  "location": "España · Remoto / Presencial",
+  "email": "contacto@pabloviedma.dev",
+  "cvUrl": "./img/cv-pablo-viedma.pdf",
+  "social": {
+    "github": "https://github.com/pabloviedma",
+    "linkedin": "https://www.linkedin.com/in/pabloviedma",
+    "youtube": "https://www.youtube.com/@pabloviedma",
+    "instagram": "https://www.instagram.com/pabloviedma"
+  },
+  "services": [
+    {
+      "id": "reels-shorts",
+      "title": "Reels, TikTok & Shorts",
+      "description": "Edición dinámica pensada para retención: cortes rápidos, subtítulos animados, sound design y ritmo ágil.",
+      "deliverables": [
+        "Formato vertical 9:16",
+        "Subtítulos dinámicos y motion graphics",
+        "Música y efectos de sonido sincronizados"
+      ],
+      "priceHint": "Desde 25 € / pieza"
+    },
+    {
+      "id": "youtube-editing",
+      "title": "Vídeos para YouTube",
+      "description": "Montaje completo de vlogs, gameplays, reviews tech o entrevistas manteniendo una narrativa fluida de principio a fin.",
+      "deliverables": [
+        "Montaje narrativo y B-roll",
+        "Corrección de color básica y mezcla de audio",
+        "Miniatura optimizada opcional"
+      ],
+      "priceHint": "Bajo presupuesto"
+    },
+    {
+      "id": "events-aftermovie",
+      "title": "Eventos & Aftermovies",
+      "description": "Piezas con acabado cinematográfico para eventos, marcas locales, proyectos musicales o resúmenes de jornada.",
+      "deliverables": [
+        "Etalonaje de color (DaVinci / Lumetri)",
+        "Sincronización musical al beat",
+        "Entrega en 4K / 1080p lista para redes"
+      ],
+      "priceHint": "Presupuesto a medida"
+    }
+  ]
+}

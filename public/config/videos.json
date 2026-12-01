@@ -1,0 +1,42 @@
+[
+  {
+    "id": "showreel-2026",
+    "title": "Showreel Edición & Motion 2026",
+    "category": "Showreel",
+    "duration": "01:18",
+    "tools": ["Premiere Pro", "After Effects", "DaVinci Resolve"],
+    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnailUrl": "",
+    "description": "Recopilatorio de los mejores cortes, transiciones, diseño sonoro y etalonaje realizados durante el último año."
+  },
+  {
+    "id": "reel-ritmo-urbano",
+    "title": "Reel Dinámico — Campaña Streetwear",
+    "category": "Reels / Shorts",
+    "duration": "00:32",
+    "tools": ["Premiere Pro", "After Effects"],
+    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnailUrl": "",
+    "description": "Montaje vertical de alto ritmo sincronizado al beat con speed ramps, sound design y tipografía cinética."
+  },
+  {
+    "id": "youtube-tech-review",
+    "title": "Review Tech & Setup Minimalista",
+    "category": "YouTube",
+    "duration": "09:45",
+    "tools": ["DaVinci Resolve", "Premiere Pro"],
+    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnailUrl": "",
+    "description": "Edición narrativa para canal de tecnología con B-roll limpio, gráficos explicativos y corrección de color consistente."
+  },
+  {
+    "id": "aftermovie-evento",
+    "title": "Aftermovie — Torneo & Evento Local",
+    "category": "Eventos",
+    "duration": "02:15",
+    "tools": ["DaVinci Resolve", "Premiere Pro", "Audition"],
+    "embedUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnailUrl": "",
+    "description": "Resumen audiovisual de jornada completa combinando ambiente real, cámara lenta y gradación cinematográfica."
+  }
+]

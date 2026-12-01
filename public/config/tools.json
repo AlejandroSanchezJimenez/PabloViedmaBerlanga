@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kotlin",
+    "name": "Kotlin & Jetpack Compose",
+    "area": "dev",
+    "category": "Mobile",
+    "level": "Avanzado"
+  },
+  {
+    "id": "java-spring",
+    "name": "Java & Spring Boot",
+    "area": "dev",
+    "category": "Backend",
+    "level": "Avanzado"
+  },
+  {
+    "id": "react-ts",
+    "name": "React & TypeScript",
+    "area": "dev",
+    "category": "Frontend",
+    "level": "Intermedio-Alto"
+  },
+  {
+    "id": "sql-db",
+    "name": "PostgreSQL / MySQL / Room",
+    "area": "dev",
+    "category": "Datos",
+    "level": "Avanzado"
+  },
+  {
+    "id": "git-docker",
+    "name": "Git, GitHub Actions & Docker",
+    "area": "dev",
+    "category": "DevOps",
+    "level": "Intermedio"
+  },
+  {
+    "id": "premiere",
+    "name": "Adobe Premiere Pro",
+    "area": "video",
+    "category": "Montaje NLE",
+    "level": "Avanzado"
+  },
+  {
+    "id": "after-effects",
+    "name": "Adobe After Effects",
+    "area": "video",
+    "category": "Motion Graphics",
+    "level": "Intermedio-Alto"
+  },
+  {
+    "id": "davinci",
+    "name": "DaVinci Resolve",
+    "area": "video",
+    "category": "Color & Grading",
+    "level": "Intermedio-Alto"
+  },
+  {
+    "id": "audition",
+    "name": "Adobe Audition",
+    "area": "video",
+    "category": "Audio & SFX",
+    "level": "Intermedio"
+  }
+]

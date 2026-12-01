@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cfgs-dam",
+    "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
+    "institution": "Centro de Formación Profesional",
+    "period": "2024 — 2026",
+    "type": "Formación Reglada",
+    "description": "Especialización en desarrollo móvil nativo (Android/Kotlin), aplicaciones de escritorio, programación orientada a objetos en Java, acceso a datos SQL y servicios REST.",
+    "highlights": [
+      "Proyecto Fin de Grado (TFG) multiplataforma completo",
+      "Arquitectura limpia, patrones MVC/MVVM y control de versiones con Git",
+      "Bases de datos relacionales (MySQL / PostgreSQL) y ORM"
+    ]
+  },
+  {
+    "id": "postproduccion-nle",
+    "title": "Especialización en Montaje Rítmico, Color & Motion Graphics",
+    "institution": "Formación Autodidacta & Proyectos Reales",
+    "period": "2022 — Actualidad",
+    "type": "Audiovisual",
+    "description": "Flujo completo de postproducción para creadores de contenido, marcas locales y eventos: narrativa, corrección de color, mezcla de audio y gráficos animados.",
+    "highlights": [
+      "Edición multicámara y montaje orientado a retención en redes",
+      "Etalonaje de color en DaVinci Resolve y Lumetri Color",
+      "Diseño de títulos, transiciones y paquetes gráficos en After Effects"
+    ]
+  }
+]
