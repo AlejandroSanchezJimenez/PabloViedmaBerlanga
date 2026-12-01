@@ -5,7 +5,13 @@
     "category": "Android / Kotlin",
     "summary": "Aplicación nativa Android para gestión de tareas y sprints personales con sincronización offline-first.",
     "problemSolved": "Permite trabajar sin conexión mediante Room DB y sincronizar cambios automáticamente al recuperar red.",
-    "stack": ["Kotlin", "Jetpack Compose", "Room", "Coroutines", "Material 3"],
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "Coroutines",
+      "Material 3"
+    ],
     "repoUrl": "https://github.com/pabloviedma/taskflow-android",
     "featured": true
   },
@@ -15,7 +21,13 @@
     "category": "Backend / Java",
     "summary": "API REST para gestionar estados de revisión de vídeos, comentarios por timecode y permisos por cliente.",
     "problemSolved": "Centraliza el feedback de clientes de edición evitando hilos interminables de mensajes y versiones perdidas.",
-    "stack": ["Java 21", "Spring Boot", "PostgreSQL", "JWT", "Docker"],
+    "stack": [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "JWT",
+      "Docker"
+    ],
     "repoUrl": "https://github.com/pabloviedma/clipqueue-api",
     "featured": true
   },
@@ -25,7 +37,12 @@
     "category": "Web / React",
     "summary": "Aplicación web SPA para registrar bloques de estudio, commits y tiempos de renderizado.",
     "problemSolved": "Visualiza en un único dashboard la carga semanal entre desarrollo de software y proyectos audiovisuales.",
-    "stack": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite"
+    ],
     "repoUrl": "https://github.com/pabloviedma/devtrack-web",
     "demoUrl": "https://pabloviedma.github.io/devtrack-web/",
     "featured": false
@@ -36,7 +53,13 @@
     "category": "TFG Multiplataforma",
     "summary": "Proyecto de fin de grado DAM compuesto por app móvil, panel web de administración y API REST unificada.",
     "problemSolved": "Digitaliza reservas, facturación y notificaciones en tiempo real para pequeños negocios locales.",
-    "stack": ["Kotlin", "React", "Spring Boot", "MySQL", "GitHub Actions"],
+    "stack": [
+      "Kotlin",
+      "React",
+      "Spring Boot",
+      "MySQL",
+      "GitHub Actions"
+    ],
     "repoUrl": "https://github.com/pabloviedma/tfg-reservas",
     "featured": true
   }
