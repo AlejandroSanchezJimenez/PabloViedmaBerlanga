@@ -5,6 +5,7 @@ import { DevSection } from './components/DevSection';
 import { EducationSection } from './components/EducationSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
 import { ToolsSection } from './components/ToolsSection';
@@ -122,6 +123,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#05070B] text-slate-100">
+      <IntroOverlay name={config.profile.name} />
       {isDraft && (
         <div className="border-b border-emerald-500/30 bg-emerald-500/10 px-4 py-2 font-mono text-xs text-emerald-300">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
