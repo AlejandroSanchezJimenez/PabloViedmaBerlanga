@@ -58,8 +58,8 @@ function loadGitHubSettings(): StoredGitHubSettings {
     const raw = window.localStorage.getItem(GITHUB_SETTINGS_KEY);
     if (!raw) {
       return {
-        owner: '',
-        repo: 'pablo_viedma',
+        owner: 'AlejandroSanchezJimenez',
+        repo: 'PabloViedmaBerlanga',
         branch: 'main',
         token: '',
         rememberToken: false,
@@ -67,16 +67,16 @@ function loadGitHubSettings(): StoredGitHubSettings {
     }
     const parsed = JSON.parse(raw) as Partial<StoredGitHubSettings>;
     return {
-      owner: parsed.owner ?? '',
-      repo: parsed.repo ?? 'pablo_viedma',
+      owner: parsed.owner || 'AlejandroSanchezJimenez',
+      repo: parsed.repo || 'PabloViedmaBerlanga',
       branch: parsed.branch ?? 'main',
       token: parsed.rememberToken ? (parsed.token ?? '') : '',
       rememberToken: Boolean(parsed.rememberToken),
     };
   } catch {
     return {
-      owner: '',
-      repo: 'pablo_viedma',
+      owner: 'AlejandroSanchezJimenez',
+      repo: 'PabloViedmaBerlanga',
       branch: 'main',
       token: '',
       rememberToken: false,
@@ -391,7 +391,7 @@ export function AdminPage({
                     onChange={(e) =>
                       setGhSettings((s) => ({ ...s, repo: e.target.value }))
                     }
-                    placeholder="pablo_viedma"
+                    placeholder="PabloViedmaBerlanga"
                     className={INPUT_CLASS}
                   />
                 </div>

@@ -5,6 +5,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   // Si el repositorio es <usuario>.github.io, cambia base a '/'
-  base: '/pablo_viedma/',
+  base: '/PabloViedmaBerlanga/',
   plugins: [react(), tailwindcss()],
 })
