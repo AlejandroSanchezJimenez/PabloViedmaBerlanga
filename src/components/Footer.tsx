@@ -32,12 +32,6 @@ export function Footer({ profile }: FooterProps) {
           <a href="#contacto" className="transition hover:text-sky-400">
             05.Contacto
           </a>
-          <a
-            href="#/admin"
-            className="text-slate-500 transition hover:text-emerald-400"
-          >
-            Configurar JSON (#/admin)
-          </a>
         </div>
       </div>
     </footer>

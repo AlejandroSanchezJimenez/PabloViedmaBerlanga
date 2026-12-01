@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Settings, Terminal, X } from 'lucide-react';
+import { Menu, Terminal, X } from 'lucide-react';
 import type { ProfileConfig } from '../types/config';
 
 interface NavbarProps {
@@ -65,15 +65,6 @@ export function Navbar({ profile }: NavbarProps) {
           ))}
 
           <a
-            href="#/admin"
-            title="Panel de configuración (#/admin)"
-            aria-label="Abrir panel de configuración"
-            className="rounded-lg border border-slate-800 bg-[#0A0F1A] p-1.5 text-slate-400 transition hover:border-blue-500/50 hover:text-sky-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-          >
-            <Settings className="h-4 w-4" aria-hidden="true" />
-          </a>
-
-          <a
             href="#contacto"
             className="rounded-lg border border-blue-500/50 bg-blue-600 px-3.5 py-1.5 font-mono text-xs font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
@@ -83,15 +74,6 @@ export function Navbar({ profile }: NavbarProps) {
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href="#/admin"
-            title="Panel de configuración (#/admin)"
-            aria-label="Abrir panel de configuración"
-            className="rounded-lg border border-slate-800 bg-[#0A0F1A] p-2 text-slate-400 transition hover:border-blue-500/50 hover:text-sky-400"
-          >
-            <Settings className="h-4 w-4" aria-hidden="true" />
-          </a>
-
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
