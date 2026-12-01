@@ -2,10 +2,53 @@
   "name": "Pablo Viedma",
   "subtitle": "Desarrollador DAM & Editor de Vídeo",
   "description": "Código limpio para aplicaciones móviles, web y backend. Montaje rítmico, color y motion graphics para contenido digital.",
-  "availability": "Disponible · DAM & Vídeo",
-  "location": "España · Remoto / Presencial / Híbrido",
+  "availability": "Disponible para oportunidades de desarrollador y encargos de edición freelance",
+  "location": "España · Presencial / Remoto / Híbrido",
   "email": "pabloviedma21@gmail.com",
+  "contactEndpoint": "",
   "cvUrl": "./img/cv-pablo-viedma.pdf",
+  "sections": {
+    "dev": {
+      "badge": "01 // Desarrollo Multiplataforma (DAM)",
+      "title": "Ingeniería & Proyectos de Código",
+      "subtitle": "Aplicaciones Android nativas, backends REST en Java/Spring y productos web en React + TypeScript con arquitectura limpia.",
+      "relatedTools": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Java",
+        "Spring Boot",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Docker"
+      ]
+    },
+    "video": {
+      "badge": "02 // Sala de Montaje & Postproducción",
+      "title": "Portfolio Audiovisual",
+      "subtitle": "Montaje rítmico, colorimetría y motion graphics. Selecciona cualquier pieza para abrir el visor de reproducción."
+    },
+    "education": {
+      "badge": "03 // Trayectoria Académica & Especialización",
+      "title": "Formación",
+      "subtitle": "Base técnica reglada en Desarrollo de Aplicaciones Multiplataforma combinada con especialización práctica en postproducción audiovisual."
+    },
+    "tools": {
+      "badge": "04 // Stack Tecnológico & Suite Creativa",
+      "title": "Herramientas",
+      "subtitle": "Ecosistema de desarrollo multiplataforma y software profesional de montaje, color y motion graphics."
+    },
+    "services": {
+      "badge": "02.5 // Encargos Freelance",
+      "title": "Servicios de Edición de Vídeo",
+      "subtitle": "Edición orientada a creadores de contenido, marcas y eventos. Flujo rápido con entregas listas para publicar."
+    },
+    "contact": {
+      "badge": "05 // Contacto Directo",
+      "title": "¿Trabajamos juntos?",
+      "subtitle": "Tanto si buscas un desarrollador DAM para tu equipo técnico como si necesitas editar tus próximos vídeos, escríbeme y te respondo en menos de 24 horas."
+    }
+  },
   "social": {
     "github": "https://github.com/pabloviedma",
     "linkedin": "https://www.linkedin.com/in/pabloviedma",

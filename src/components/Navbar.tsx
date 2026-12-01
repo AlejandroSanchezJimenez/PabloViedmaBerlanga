@@ -98,7 +98,7 @@ export function Navbar({ profile }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-[#0A0F1A] p-2 text-slate-300 transition hover:border-blue-500/50 hover:text-white"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-800 bg-[#0A0F1A] p-2 text-slate-300 transition hover:border-blue-500/50 hover:text-white"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

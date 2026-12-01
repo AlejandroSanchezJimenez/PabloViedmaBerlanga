@@ -64,7 +64,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar reproductor de vídeo"
-            className="rounded-lg border border-slate-800 bg-[#05070B] p-2 text-slate-300 transition hover:border-emerald-500/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="cursor-pointer rounded-lg border border-slate-800 bg-[#05070B] p-2 text-slate-300 transition hover:border-emerald-500/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <X className="h-5 w-5" />
           </button>

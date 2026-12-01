@@ -29,6 +29,8 @@ import {
   type DevProject,
   type EducationItem,
   type PortfolioConfig,
+  type PortfolioSectionsConfig,
+  type SectionHeaderConfig,
   type ToolItem,
   type VideoCategory,
   type VideoProject,
@@ -96,6 +98,40 @@ const TAB_TO_FILE: Record<AdminTab, ConfigFileName> = {
   education: 'education.json',
   videos: 'videos.json',
   tools: 'tools.json',
+};
+
+const DEFAULT_SECTIONS: PortfolioSectionsConfig = {
+  dev: {
+    badge: '01 // Desarrollo Multiplataforma (DAM)',
+    title: 'Ingeniería & Proyectos de Código',
+    subtitle: '',
+    relatedTools: [],
+  },
+  video: {
+    badge: '02 // Sala de Montaje & Postproducción',
+    title: 'Portfolio Audiovisual',
+    subtitle: '',
+  },
+  education: {
+    badge: '03 // Formación & Trayectoria',
+    title: 'Formación',
+    subtitle: '',
+  },
+  tools: {
+    badge: '04 // Stack & Herramientas',
+    title: 'Herramientas',
+    subtitle: '',
+  },
+  services: {
+    badge: '02.5 // Encargos Freelance',
+    title: 'Servicios de Edición de Vídeo',
+    subtitle: '',
+  },
+  contact: {
+    badge: '05 // Contacto Directo',
+    title: '¿Trabajamos juntos?',
+    subtitle: '',
+  },
 };
 
 function parseCsv(value: string): string[] {
@@ -628,6 +664,26 @@ export function AdminPage({
                     className={INPUT_CLASS}
                   />
                 </div>
+                <div className="sm:col-span-2">
+                  <label className={LABEL_CLASS}>
+                    Contact Endpoint (Web3Forms / Formspree, opcional)
+                  </label>
+                  <input
+                    type="url"
+                    value={draft.profile.contactEndpoint ?? ''}
+                    onChange={(e) =>
+                      updateDraft((p) => ({
+                        ...p,
+                        profile: {
+                          ...p.profile,
+                          contactEndpoint: e.target.value,
+                        },
+                      }))
+                    }
+                    placeholder="Vacío = abre el cliente de correo (mailto:)"
+                    className={INPUT_CLASS}
+                  />
+                </div>
               </div>
 
               <h3 className="mt-6 font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
@@ -658,6 +714,118 @@ export function AdminPage({
                     </div>
                   ),
                 )}
+              </div>
+            </div>
+
+            {/* Sections Header Config */}
+            <div className="rounded-2xl border border-slate-800 bg-[#0A0F1A] p-6">
+              <h2 className="font-display text-lg font-semibold text-white">
+                Textos y Badges de Secciones
+              </h2>
+              <p className="mt-1 font-mono text-xs text-slate-400">
+                Personaliza el badge, título y subtítulo de cada sección del portfolio.
+              </p>
+
+              <div className="mt-5 space-y-4">
+                {(
+                  [
+                    { key: 'dev', label: '01. Dev (con herramientas relacionadas)' },
+                    { key: 'video', label: '02. Vídeo' },
+                    { key: 'services', label: '02.5. Servicios' },
+                    { key: 'education', label: '03. Formación' },
+                    { key: 'tools', label: '04. Herramientas' },
+                    { key: 'contact', label: '05. Contacto' },
+                  ] as const
+                ).map(({ key, label }) => {
+                  const sections = draft.profile.sections ?? DEFAULT_SECTIONS;
+                  const current: SectionHeaderConfig = sections[key];
+
+                  const updateSection = (
+                    patch: Partial<SectionHeaderConfig> & {
+                      relatedTools?: string[];
+                    },
+                  ) => {
+                    updateDraft((p) => {
+                      const base = p.profile.sections ?? DEFAULT_SECTIONS;
+                      return {
+                        ...p,
+                        profile: {
+                          ...p.profile,
+                          sections: {
+                            ...base,
+                            [key]: {
+                              ...base[key],
+                              ...patch,
+                            },
+                          },
+                        },
+                      };
+                    });
+                  };
+
+                  return (
+                    <div
+                      key={key}
+                      className="rounded-xl border border-slate-800 bg-[#05070B] p-4"
+                    >
+                      <p className="mb-3 font-mono text-xs font-semibold text-sky-400">
+                        {label}
+                      </p>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className={LABEL_CLASS}>Badge</label>
+                          <input
+                            type="text"
+                            value={current.badge}
+                            onChange={(e) =>
+                              updateSection({ badge: e.target.value })
+                            }
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                        <div>
+                          <label className={LABEL_CLASS}>Título</label>
+                          <input
+                            type="text"
+                            value={current.title}
+                            onChange={(e) =>
+                              updateSection({ title: e.target.value })
+                            }
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className={LABEL_CLASS}>Subtítulo</label>
+                          <textarea
+                            rows={2}
+                            value={current.subtitle}
+                            onChange={(e) =>
+                              updateSection({ subtitle: e.target.value })
+                            }
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                        {key === 'dev' && (
+                          <div className="sm:col-span-2">
+                            <label className={LABEL_CLASS}>
+                              Herramientas relacionadas (separadas por comas)
+                            </label>
+                            <input
+                              type="text"
+                              value={sections.dev.relatedTools.join(', ')}
+                              onChange={(e) =>
+                                updateSection({
+                                  relatedTools: parseCsv(e.target.value),
+                                })
+                              }
+                              className={INPUT_CLASS}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

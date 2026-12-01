@@ -1,13 +1,20 @@
 import { Code2, Film, Wrench } from 'lucide-react';
-import type { ToolItem } from '../types/config';
+import type { SectionHeaderConfig, ToolItem } from '../types/config';
 
 interface ToolsSectionProps {
   tools: ToolItem[];
+  section?: SectionHeaderConfig;
 }
 
-export function ToolsSection({ tools }: ToolsSectionProps) {
+export function ToolsSection({ tools, section }: ToolsSectionProps) {
   const devTools = tools.filter((tool) => tool.area === 'dev');
   const videoTools = tools.filter((tool) => tool.area === 'video');
+
+  const badge = section?.badge ?? '04 // Stack & Herramientas';
+  const title = section?.title ?? 'Ecosistema Técnico y Creativo';
+  const subtitle =
+    section?.subtitle ??
+    'Tecnologías que utilizo en el día a día, separadas claramente por área de especialidad.';
 
   return (
     <section
@@ -18,14 +25,13 @@ export function ToolsSection({ tools }: ToolsSectionProps) {
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
             <Wrench className="h-4 w-4" aria-hidden="true" />
-            04 // Stack &amp; Herramientas
+            {badge}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Ecosistema Técnico y Creativo
+            {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Tecnologías que utilizo en el día a día, separadas claramente por
-            área de especialidad.
+            {subtitle}
           </p>
         </div>
 

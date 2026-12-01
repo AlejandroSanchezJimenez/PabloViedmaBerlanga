@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Film, Play } from 'lucide-react';
 import {
   VIDEO_CATEGORIES,
+  type SectionHeaderConfig,
   type VideoCategory,
   type VideoProject,
 } from '../types/config';
@@ -9,6 +10,7 @@ import { getVideoThumbnail } from '../utils/videoThumb';
 
 interface VideoSectionProps {
   videos: VideoProject[];
+  section?: SectionHeaderConfig;
   onSelectVideo: (video: VideoProject) => void;
 }
 
@@ -17,10 +19,20 @@ const FILTER_OPTIONS: Array<'Todos' | VideoCategory> = [
   ...VIDEO_CATEGORIES,
 ];
 
-export function VideoSection({ videos, onSelectVideo }: VideoSectionProps) {
+export function VideoSection({
+  videos,
+  section,
+  onSelectVideo,
+}: VideoSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     'Todos' | VideoCategory
   >('Todos');
+
+  const badge = section?.badge ?? '02 // Sala de Montaje & Postproducción';
+  const title = section?.title ?? 'Portfolio Audiovisual';
+  const subtitle =
+    section?.subtitle ??
+    'Montaje rítmico, colorimetría y motion graphics. Selecciona cualquier pieza para abrir el visor de reproducción.';
 
   const filteredVideos =
     selectedCategory === 'Todos'
@@ -37,14 +49,13 @@ export function VideoSection({ videos, onSelectVideo }: VideoSectionProps) {
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
             <Film className="h-4 w-4" aria-hidden="true" />
-            02 // Sala de Montaje &amp; Postproducción
+            {badge}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Portfolio Audiovisual
+            {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Montaje rítmico, colorimetría y motion graphics. Selecciona
-            cualquier pieza para abrir el visor de reproducción.
+            {subtitle}
           </p>
         </div>
 
@@ -62,7 +73,7 @@ export function VideoSection({ videos, onSelectVideo }: VideoSectionProps) {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={isActive}
-                className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                className={`cursor-pointer rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   isActive
                     ? 'bg-emerald-500 font-semibold text-slate-950 shadow-sm shadow-emerald-500/20'
                     : 'border border-slate-800 bg-[#0A0F1A] text-slate-300 hover:border-blue-500/50 hover:text-white'
@@ -93,7 +104,7 @@ export function VideoSection({ videos, onSelectVideo }: VideoSectionProps) {
                   type="button"
                   onClick={() => onSelectVideo(video)}
                   aria-label={`Reproducir ${video.title}`}
-                  className="relative block aspect-video w-full overflow-hidden bg-[#05070B] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="relative block aspect-video w-full cursor-pointer overflow-hidden bg-[#05070B] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <img
                     src={thumbSrc}

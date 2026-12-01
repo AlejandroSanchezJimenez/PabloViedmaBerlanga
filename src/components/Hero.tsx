@@ -43,8 +43,8 @@ export function Hero({ profile, tools, onOpenShowreel }: HeroProps) {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Column: High-impact copy & dual profile CTAs */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-[#0A0F1A] px-3.5 py-1.5 font-mono text-xs text-emerald-300">
-            <span className="relative flex h-2 w-2">
+          <div className="inline-flex items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[#0A0F1A] px-3.5 py-1.5 font-mono text-xs leading-snug text-emerald-300 sm:rounded-full">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
@@ -85,7 +85,7 @@ export function Hero({ profile, tools, onOpenShowreel }: HeroProps) {
 
           <div className="mt-6 flex flex-wrap items-center gap-5 font-mono text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
               {profile.location}
             </span>
             <span className="text-slate-700">|</span>
@@ -119,7 +119,7 @@ export function Hero({ profile, tools, onOpenShowreel }: HeroProps) {
                   role="tab"
                   aria-selected={activeTab === 'code'}
                   onClick={() => setActiveTab('code')}
-                  className={`rounded-md px-2.5 py-1 transition ${
+                  className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
                     activeTab === 'code'
                       ? 'bg-blue-600 text-white'
                       : 'text-slate-400 hover:text-slate-200'
@@ -132,7 +132,7 @@ export function Hero({ profile, tools, onOpenShowreel }: HeroProps) {
                   role="tab"
                   aria-selected={activeTab === 'timeline'}
                   onClick={() => setActiveTab('timeline')}
-                  className={`rounded-md px-2.5 py-1 transition ${
+                  className={`cursor-pointer rounded-md px-2.5 py-1 transition ${
                     activeTab === 'timeline'
                       ? 'bg-emerald-500 font-semibold text-slate-950'
                       : 'text-slate-400 hover:text-slate-200'
@@ -262,7 +262,7 @@ export function Hero({ profile, tools, onOpenShowreel }: HeroProps) {
                   <button
                     type="button"
                     onClick={onOpenShowreel}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-[11px] font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-[11px] font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
                   >
                     <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                     Abrir Showreel

@@ -1,11 +1,18 @@
 import { ArrowRight, Check, Sliders } from 'lucide-react';
-import type { VideoService } from '../types/config';
+import type { SectionHeaderConfig, VideoService } from '../types/config';
 
 interface ServicesSectionProps {
   services: VideoService[];
+  section?: SectionHeaderConfig;
 }
 
-export function ServicesSection({ services }: ServicesSectionProps) {
+export function ServicesSection({ services, section }: ServicesSectionProps) {
+  const badge = section?.badge ?? 'Servicios de Postproducción';
+  const title = section?.title ?? 'Edición de Vídeo a Medida';
+  const subtitle =
+    section?.subtitle ??
+    'Flujo de trabajo profesional para creadores, marcas y eventos. Entregables claros, comunicación directa y plazos cumplidos.';
+
   return (
     <section
       id="servicios"
@@ -15,14 +22,13 @@ export function ServicesSection({ services }: ServicesSectionProps) {
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
             <Sliders className="h-4 w-4" aria-hidden="true" />
-            Servicios de Postproducción
+            {badge}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Edición de Vídeo a Medida
+            {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Flujo de trabajo profesional para creadores, marcas y eventos.
-            Entregables claros, comunicación directa y plazos cumplidos.
+            {subtitle}
           </p>
         </div>
 

@@ -8,33 +8,39 @@ import {
   Play,
   Send,
 } from 'lucide-react';
-import type { ProfileConfig } from '../types/config';
+import type { ProfileConfig, SectionHeaderConfig } from '../types/config';
 
 interface ContactProps {
   profile: ProfileConfig;
+  section?: SectionHeaderConfig;
 }
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
-// Sustituir por el endpoint real de Web3Forms o Formspree en producción
-const FORM_ENDPOINT = '';
-
-export function Contact({ profile }: ContactProps) {
+export function Contact({ profile, section }: ContactProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('Desarrollo DAM');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<FormStatus>('idle');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  const badge = section?.badge ?? '05 // Contacto Directo';
+  const title = section?.title ?? '¿Trabajamos juntos?';
+  const subtitle =
+    section?.subtitle ??
+    'Tanto si buscas un desarrollador DAM para tu equipo técnico como si necesitas editar tus próximos vídeos, escríbeme y te respondo en menos de 24 horas.';
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
     setStatus('submitting');
+    const endpoint = profile.contactEndpoint?.trim() || '';
 
     try {
-      if (FORM_ENDPOINT) {
-        const response = await fetch(FORM_ENDPOINT, {
+      if (endpoint) {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -46,8 +52,21 @@ export function Contact({ profile }: ContactProps) {
         if (!response.ok) {
           throw new Error('Error al enviar el formulario');
         }
+
+        setSuccessMessage(
+          'Mensaje enviado correctamente. ¡Gracias por contactar!',
+        );
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        const subject = encodeURIComponent(`[Portfolio] ${topic} - ${name}`);
+        const body = encodeURIComponent(
+          `Nombre: ${name}\nEmail: ${email}\nMotivo: ${topic}\n\nMensaje:\n${message}`,
+        );
+        const mailtoUrl = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+        window.location.href = mailtoUrl;
+
+        setSuccessMessage(
+          `Se ha abierto tu cliente de correo para enviar el mensaje a ${profile.email}.`,
+        );
       }
 
       setStatus('success');
@@ -69,15 +88,13 @@ export function Contact({ profile }: ContactProps) {
           {/* Left column: direct info & socials */}
           <div className="lg:col-span-5">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-              05 // Contacto Directo
+              {badge}
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              ¿Trabajamos juntos?
+              {title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              Tanto si buscas un desarrollador DAM para tu equipo técnico como
-              si necesitas editar tus próximos vídeos, escríbeme y te respondo
-              en menos de 24 horas.
+              {subtitle}
             </p>
 
             <div className="mt-8 space-y-4">
@@ -85,7 +102,7 @@ export function Contact({ profile }: ContactProps) {
                 href={`mailto:${profile.email}`}
                 className="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0A0F1A] p-4 text-sm text-slate-200 transition hover:border-blue-500/50 hover:text-white"
               >
-                <Mail className="h-5 w-5 text-sky-400" aria-hidden="true" />
+                <Mail className="h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
                 <div>
                   <p className="font-mono text-[11px] text-slate-400">
                     EMAIL DIRECTO
@@ -232,9 +249,7 @@ export function Contact({ profile }: ContactProps) {
                   className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    Mensaje registrado correctamente. ¡Gracias por contactar!
-                  </span>
+                  <span>{successMessage}</span>
                 </div>
               )}
 
@@ -257,7 +272,7 @@ export function Contact({ profile }: ContactProps) {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto"
+                className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:w-auto"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {status === 'submitting' ? 'Enviando...' : 'Enviar mensaje'}

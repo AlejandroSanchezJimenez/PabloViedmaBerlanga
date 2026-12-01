@@ -154,15 +154,31 @@ export function App() {
           tools={config.tools}
           onOpenShowreel={handleOpenShowreel}
         />
-        <DevSection projects={config.projects} />
+        <DevSection
+          projects={config.projects}
+          section={config.profile.sections?.dev}
+        />
         <VideoSection
           videos={config.videos}
+          section={config.profile.sections?.video}
           onSelectVideo={setSelectedVideo}
         />
-        <EducationSection education={config.education} />
-        <ToolsSection tools={config.tools} />
-        <ServicesSection services={config.profile.services} />
-        <Contact profile={config.profile} />
+        <EducationSection
+          education={config.education}
+          section={config.profile.sections?.education}
+        />
+        <ToolsSection
+          tools={config.tools}
+          section={config.profile.sections?.tools}
+        />
+        <ServicesSection
+          services={config.profile.services}
+          section={config.profile.sections?.services}
+        />
+        <Contact
+          profile={config.profile}
+          section={config.profile.sections?.contact}
+        />
       </main>
       <Footer profile={config.profile} />
       <VideoModal

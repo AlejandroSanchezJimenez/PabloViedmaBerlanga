@@ -1,11 +1,18 @@
 import { GraduationCap, Sparkles } from 'lucide-react';
-import type { EducationItem } from '../types/config';
+import type { EducationItem, SectionHeaderConfig } from '../types/config';
 
 interface EducationSectionProps {
   education: EducationItem[];
+  section?: SectionHeaderConfig;
 }
 
-export function EducationSection({ education }: EducationSectionProps) {
+export function EducationSection({ education, section }: EducationSectionProps) {
+  const badge = section?.badge ?? '03 // Formación & Trayectoria';
+  const title = section?.title ?? 'Formación Técnica y Audiovisual';
+  const subtitle =
+    section?.subtitle ??
+    'Base académica en Desarrollo de Aplicaciones Multiplataforma (DAM) complementada con especialización práctica en montaje y postproducción.';
+
   return (
     <section
       id="formacion"
@@ -15,14 +22,13 @@ export function EducationSection({ education }: EducationSectionProps) {
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            03 // Formación &amp; Trayectoria
+            {badge}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Formación Técnica y Audiovisual
+            {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Base académica en Desarrollo de Aplicaciones Multiplataforma (DAM)
-            complementada con especialización práctica en montaje y postproducción.
+            {subtitle}
           </p>
         </div>
 

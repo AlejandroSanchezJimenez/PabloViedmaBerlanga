@@ -26,6 +26,15 @@
     font-family: var(--font-display);
   }
 
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   ::selection {
     background-color: rgba(37, 99, 235, 0.35);
     color: #6ee7b7;

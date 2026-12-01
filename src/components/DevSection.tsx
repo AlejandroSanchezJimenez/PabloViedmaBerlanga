@@ -1,11 +1,19 @@
 import { Code2, ExternalLink, GitBranch, Layers } from 'lucide-react';
-import type { DevProject } from '../types/config';
+import type { DevProject, DevSectionConfig } from '../types/config';
 
 interface DevSectionProps {
   projects: DevProject[];
+  section?: DevSectionConfig;
 }
 
-export function DevSection({ projects }: DevSectionProps) {
+export function DevSection({ projects, section }: DevSectionProps) {
+  const badge = section?.badge ?? '01 // Desarrollo Multiplataforma (DAM)';
+  const title = section?.title ?? 'Ingeniería & Proyectos de Código';
+  const subtitle =
+    section?.subtitle ??
+    'Aplicaciones Android nativas, backends REST en Java/Spring y productos web en React + TypeScript con arquitectura limpia.';
+  const relatedTools = section?.relatedTools ?? [];
+
   return (
     <section
       id="dev"
@@ -13,18 +21,30 @@ export function DevSection({ projects }: DevSectionProps) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
             <Code2 className="h-4 w-4" aria-hidden="true" />
-            01 // Desarrollo Multiplataforma (DAM)
+            {badge}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Ingeniería &amp; Proyectos de Código
+            {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Aplicaciones Android nativas, backends REST en Java/Spring y
-            productos web en React + TypeScript con arquitectura limpia.
+            {subtitle}
           </p>
+
+          {relatedTools.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {relatedTools.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-md border border-blue-500/25 bg-[#0A0F1A] px-2.5 py-1 font-mono text-[11px] text-sky-300"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Asymmetric Bento Grid */}

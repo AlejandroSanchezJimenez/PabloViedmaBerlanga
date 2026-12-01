@@ -13,6 +13,25 @@ export interface VideoService {
   priceHint: string;
 }
 
+export interface SectionHeaderConfig {
+  badge: string;
+  title: string;
+  subtitle: string;
+}
+
+export interface DevSectionConfig extends SectionHeaderConfig {
+  relatedTools: string[];
+}
+
+export interface PortfolioSectionsConfig {
+  dev: DevSectionConfig;
+  video: SectionHeaderConfig;
+  education: SectionHeaderConfig;
+  tools: SectionHeaderConfig;
+  services: SectionHeaderConfig;
+  contact: SectionHeaderConfig;
+}
+
 export interface ProfileConfig {
   name: string;
   subtitle: string;
@@ -20,9 +39,11 @@ export interface ProfileConfig {
   availability: string;
   location: string;
   email: string;
+  contactEndpoint?: string;
   cvUrl: string;
   social: SocialLinks;
   services: VideoService[];
+  sections?: PortfolioSectionsConfig;
 }
 
 export type DevCategory =
